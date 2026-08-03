@@ -1,0 +1,101 @@
+{
+  "id": "bf2mlXmZOAsI7a0W",
+  "name": "MOD_SEO_Normalize_Input",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        -192
+      ],
+      "id": "70a34bc7-b812-40e9-95dc-c54f60b39f56",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"niche_or_seed_keyword\": \"AI workflows for small business owners\",\n  \"input_type\": \"niche\",\n  \"target_location\": \"United States\",\n  \"language\": \"English\",\n  \"max_seed_keywords\": 10,\n  \"max_keyword_results\": 100\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        160,
+        -192
+      ],
+      "id": "0d8438d5-c24c-4ea2-9d5e-23fe8e9663bc",
+      "name": "MOD_SEO_Normalize_Input"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $json;\n\nfunction slugify(value) {\n  return String(value || \"\")\n    .trim()\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, \"_\")\n    .replace(/^_+|_+$/g, \"\");\n}\n\nconst locationMap = {\n  \"united states\": 2840,\n  \"usa\": 2840,\n  \"us\": 2840\n};\n\nconst languageMap = {\n  \"english\": \"en\",\n  \"en\": \"en\"\n};\n\nconst nicheOrSeed = String(input.niche_or_seed_keyword || \"\").trim();\n\nif (!nicheOrSeed) {\n  throw new Error(\"Missing required field: niche_or_seed_keyword\");\n}\n\nconst inputType = String(input.input_type || \"niche\").trim().toLowerCase();\n\nconst targetLocation = String(input.target_location || \"United States\")\n  .trim()\n  .toLowerCase();\n\nconst language = String(input.language || \"English\")\n  .trim()\n  .toLowerCase();\n\nconst now = new Date();\nconst timestamp = now.toISOString().replace(/[-:T.]/g, \"\").slice(0, 14);\nconst runId = `seo_${timestamp}_${slugify(nicheOrSeed).slice(0, 40)}`;\n\nreturn [\n  {\n    json: {\n      run_id: runId,\n      niche_or_seed_keyword: nicheOrSeed,\n      input_type: inputType === \"seed_keyword\" ? \"seed_keyword\" : \"niche\",\n      target_location: input.target_location || \"United States\",\n      language: input.language || \"English\",\n      location_code: locationMap[targetLocation] || 2840,\n      language_code: languageMap[language] || \"en\",\n      max_seed_keywords: Number(input.max_seed_keywords || 10),\n      max_keyword_results: Number(input.max_keyword_results || 100)\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "4a496c12-0b18-42b3-9399-0b93b8750f56",
+      "name": "Code_Normalize_Input"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "aba31268-0039-474a-b531-8208c917ac30",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "MOD_SEO_Normalize_Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MOD_SEO_Normalize_Input": {
+      "main": [
+        [
+          {
+            "node": "Code_Normalize_Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Code_Normalize_Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "tags": [],
+  "description": null,
+  "active": false
+}

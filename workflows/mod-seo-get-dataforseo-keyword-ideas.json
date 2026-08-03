@@ -1,0 +1,415 @@
+{
+  "id": "gZZWniAp5Ib6jBRz",
+  "name": "MOD_SEO_Get_DataForSEO_Keyword_Ideas",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -208
+      ],
+      "id": "31b829b4-1831-492e-9b45-68292e282645",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b2100834-6e58-4465-a6e0-c5623102772c",
+              "name": "run_id",
+              "value": "test_seo_run_001",
+              "type": "string"
+            },
+            {
+              "id": "e419390d-f0dd-42bc-843b-5be94bb7d564",
+              "name": "source_seed",
+              "value": "ai workflows",
+              "type": "string"
+            },
+            {
+              "id": "9a4a2fdb-4b37-42c1-bb38-caaacde320d8",
+              "name": "seed_keywords",
+              "value": "ai workflows",
+              "type": "string"
+            },
+            {
+              "id": "1e5f4e41-8706-426a-ad0a-7ace5f02f1fe",
+              "name": "location _code",
+              "value": "united states",
+              "type": "string"
+            },
+            {
+              "id": "eaeb0d42-1434-4d45-bb36-93d64542d087",
+              "name": "language_code",
+              "value": "english",
+              "type": "string"
+            },
+            {
+              "id": "5ca54474-6b64-416c-a9f2-ab28307a2c4c",
+              "name": "limit",
+              "value": 25,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        176,
+        -208
+      ],
+      "id": "c5f46e8b-c196-48b0-909d-c88752110016",
+      "name": "Set_Test_Module_Input"
+    },
+    {
+      "parameters": {
+        "resource": "labs",
+        "operation": "get-keyword-ideas",
+        "keywords_ideas": {
+          "values": [
+            {
+              "value": "={{ $json.source_seed }}"
+            }
+          ]
+        },
+        "location_name_required": "={{ $json.target_location }}",
+        "language_name_required": "={{ $json.language }}",
+        "include_serp_info": true,
+        "limit": "={{ $json.limit }}"
+      },
+      "type": "n8n-nodes-dataforseo.dataForSeo",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "061f5524-9cab-41c1-9171-e951886f8456",
+      "name": "DataForSEO_Get_Keyword_Ideas"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "=tasks[0].result[0].items",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        640,
+        0
+      ],
+      "id": "90edb02b-ec91-4dfe-9bf9-e28ddb06dd72",
+      "name": "Split_Out_Keyword_Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9106e4bb-bdb7-4af3-9835-1f61d89029da",
+              "leftValue": "keyword",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2d0bdec9-eb11-432c-b1f1-b961debbb4cf",
+              "leftValue": "search_volume",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        0
+      ],
+      "id": "68522bef-6c23-411b-aaeb-d47f009d6ee8",
+      "name": "Filter_Remove_Obvious_Junk"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f37597e4-6e72-49e5-937f-729bde323b11",
+              "name": "keyword",
+              "value": "={{ $json.keyword }}",
+              "type": "string"
+            },
+            {
+              "id": "f1305f1f-11eb-46b7-b038-7fe848023d65",
+              "name": "location_code",
+              "value": "={{ $json.location_code }}",
+              "type": "string"
+            },
+            {
+              "id": "a5178baf-2ebe-4484-b8f8-ba7253c94fba",
+              "name": "language_code",
+              "value": "={{ $json.language_code }}",
+              "type": "string"
+            },
+            {
+              "id": "4ad77815-7cb1-437e-b750-23fcb120c765",
+              "name": "search_volume",
+              "value": "={{ $json.keyword_info.search_volume }}",
+              "type": "string"
+            },
+            {
+              "id": "778bd4d6-0088-4d40-9c1c-84b42f510162",
+              "name": "cpc",
+              "value": "={{ $json.keyword_info.cpc }}",
+              "type": "string"
+            },
+            {
+              "id": "2444a9d9-ddbc-42c3-a2f2-985e4cf80957",
+              "name": "competition",
+              "value": "={{ $json.keyword_info.competition }}",
+              "type": "string"
+            },
+            {
+              "id": "adf1659c-59c6-48fe-a58b-0912d96b2801",
+              "name": "competition_level",
+              "value": "={{ $json.keyword_info.competition_level }}",
+              "type": "string"
+            },
+            {
+              "id": "a1d3d82a-1ef8-4b23-96df-f1d49cce2b4e",
+              "name": "low_top_of_page_bid",
+              "value": "={{ $json.keyword_info.low_top_of_page_bid }}",
+              "type": "string"
+            },
+            {
+              "id": "720dde35-b69f-43ba-a272-49b97280b9a6",
+              "name": "high_top_of_page_bid",
+              "value": "={{ $json.keyword_info.high_top_of_page_bid }}",
+              "type": "string"
+            },
+            {
+              "id": "ab1a2250-8dea-4d24-879a-f3421ac294a1",
+              "name": "trend_monthly",
+              "value": "={{ $json.keyword_info.search_volume_trend.monthly }}",
+              "type": "string"
+            },
+            {
+              "id": "15260402-3ce3-4823-88bb-48cdc52d79f9",
+              "name": "trend_quarterly",
+              "value": "={{ $json.keyword_info.search_volume_trend.quarterly }}",
+              "type": "string"
+            },
+            {
+              "id": "73eb094f-ca6f-4e73-83d9-b114d5a6d50c",
+              "name": "trend_yearly",
+              "value": "={{ $json.keyword_info.search_volume_trend.yearly }}",
+              "type": "string"
+            },
+            {
+              "id": "03ef7725-699e-4540-b617-548c4854bc5b",
+              "name": "keyword_difficulty",
+              "value": "={{ $json.keyword_properties.keyword_difficulty }}",
+              "type": "string"
+            },
+            {
+              "id": "e49e8790-ab3e-4e26-9343-74fa2b437710",
+              "name": "detected_language",
+              "value": "={{ $json.keyword_properties.detected_language }}",
+              "type": "string"
+            },
+            {
+              "id": "5302df11-fa77-4027-af4d-aec96198bd2c",
+              "name": "is_another_language",
+              "value": "={{ $json.keyword_properties.is_another_language }}",
+              "type": "string"
+            },
+            {
+              "id": "fb83629c-e3e8-4ca2-a063-9c2dee61e2c5",
+              "name": "words_count",
+              "value": "={{ $json.keyword_properties.words_count }}",
+              "type": "string"
+            },
+            {
+              "id": "c023c1e2-6a08-42a4-89a7-be98daad29d0",
+              "name": "main_intent",
+              "value": "={{ $json.search_intent_info.main_intent }}",
+              "type": "string"
+            },
+            {
+              "id": "8939a646-e28f-42b7-8581-33cb116a2b0a",
+              "name": "foreign_intent",
+              "value": "={{ ($json.search_intent_info.foreign_intent || []).join(\", \") }}",
+              "type": "string"
+            },
+            {
+              "id": "4824f844-fcd1-4db3-90f8-0a03863e377a",
+              "name": "serp_results_count",
+              "value": "={{ $json.serp_info.se_results_count }}",
+              "type": "string"
+            },
+            {
+              "id": "6a333b62-9bdc-47a4-b2d4-4a7c3ac5c660",
+              "name": "serp_item_types",
+              "value": "={{ ($json.serp_info.serp_item_types || []).join(\", \") }}",
+              "type": "string"
+            },
+            {
+              "id": "81fc1753-d5ec-45c2-896d-742c19676aab",
+              "name": "avg_backlinks",
+              "value": "={{ $json.avg_backlinks_info.backlinks }}",
+              "type": "string"
+            },
+            {
+              "id": "55346fa1-d366-4215-9547-9c81989c415f",
+              "name": "avg_referring_domains",
+              "value": "={{ $json.avg_backlinks_info.referring_domains }}",
+              "type": "string"
+            },
+            {
+              "id": "9d5d52c5-fad5-44a8-aaa7-6b78b0f7f83a",
+              "name": "avg_referring_main_domains",
+              "value": "={{ $json.avg_backlinks_info.referring_main_domains }}",
+              "type": "string"
+            },
+            {
+              "id": "0f113f53-11dc-461b-ae58-89299323bf64",
+              "name": "serp_last_updated",
+              "value": "={{ $json.serp_info.last_updated_time }}",
+              "type": "string"
+            },
+            {
+              "id": "dd93ea0d-930d-4101-bebf-b45fe1dfd0a2",
+              "name": "keyword_data_last_updated",
+              "value": "={{ $json.keyword_info.last_updated_time }}",
+              "type": "string"
+            },
+            {
+              "id": "93142cca-a929-4d5b-b64c-0a52c5e15453",
+              "name": "data_source",
+              "value": "DataForSEO Keyword Ideas",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1152,
+        0
+      ],
+      "id": "78d7bd93-3cd6-4856-9f0d-b1724eb17dc9",
+      "name": "Map_Keyword_Fields"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        48,
+        0
+      ],
+      "id": "0973fb8b-7e84-4bb0-9a20-0d896dbe2227",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set_Test_Module_Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set_Test_Module_Input": {
+      "main": [
+        [
+          {
+            "node": "DataForSEO_Get_Keyword_Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DataForSEO_Get_Keyword_Ideas": {
+      "main": [
+        [
+          {
+            "node": "Split_Out_Keyword_Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split_Out_Keyword_Items": {
+      "main": [
+        [
+          {
+            "node": "Filter_Remove_Obvious_Junk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter_Remove_Obvious_Junk": {
+      "main": [
+        [
+          {
+            "node": "Map_Keyword_Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "DataForSEO_Get_Keyword_Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "tags": [],
+  "description": null,
+  "active": false
+}

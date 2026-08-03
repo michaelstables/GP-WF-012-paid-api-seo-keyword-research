@@ -1,0 +1,109 @@
+{
+  "id": "IRrqh3Z4ZUW3nZrm",
+  "name": "MOD_SEO_Clean_Dedupe_Keywords",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        16,
+        -176
+      ],
+      "id": "78848be3-b00f-4a7a-9c49-8fe9f5c209c2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "16b1bd13-c777-451f-bf91-c705be44cb15",
+              "name": "keyword_rows",
+              "value": "=[\n  {\n    \"run_id\": \"test_seo_run_001\",\n    \"source_seed\": \"ai workflows\",\n    \"keyword\": \"AI Workflows\",\n    \"location_code\": \"2840\",\n    \"language_code\": \"en\",\n    \"search_volume\": \"2900\",\n    \"cpc\": \"25.35\",\n    \"competition\": \"0.5\",\n    \"competition_level\": \"MEDIUM\",\n    \"keyword_difficulty\": \"29\",\n    \"main_intent\": \"informational\",\n    \"data_source\": \"DataForSEO Keyword Ideas\"\n  },\n  {\n    \"run_id\": \"test_seo_run_001\",\n    \"source_seed\": \"ai workflows\",\n    \"keyword\": \"ai workflows\",\n    \"location_code\": \"2840\",\n    \"language_code\": \"en\",\n    \"search_volume\": \"2900\",\n    \"cpc\": \"25.35\",\n    \"competition\": \"0.5\",\n    \"competition_level\": \"MEDIUM\",\n    \"keyword_difficulty\": \"29\",\n    \"main_intent\": \"informational\",\n    \"data_source\": \"DataForSEO Keyword Ideas\"\n  },\n  {\n    \"run_id\": \"test_seo_run_001\",\n    \"source_seed\": \"ai workflows\",\n    \"keyword\": \"\",\n    \"search_volume\": \"\"\n  }\n]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        -176
+      ],
+      "id": "722344a7-c1f5-4c92-b02b-6a81780fa41e",
+      "name": "Set_Test_Keyword_Rows"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = Array.isArray($json.keyword_rows)\n  ? $json.keyword_rows\n  : $input.all().map(item => item.json);\n\nconst seen = new Set();\n\nfunction toNumber(value) {\n  if (value === null || value === undefined || value === \"\") return null;\n  const num = Number(value);\n  return Number.isNaN(num) ? null : num;\n}\n\nfunction toBoolean(value) {\n  if (value === true || value === \"true\" || value === \"TRUE\") return true;\n  if (value === false || value === \"false\" || value === \"FALSE\") return false;\n  return null;\n}\n\nconst cleaned = [];\n\nfor (const row of input) {\n  const keyword = String(row.keyword || \"\").trim();\n  if (!keyword) continue;\n\n  const normalizedKeyword = keyword.toLowerCase();\n\n  if (seen.has(normalizedKeyword)) continue;\n  seen.add(normalizedKeyword);\n\n  cleaned.push({\n    ...row,\n    keyword,\n    normalized_keyword: normalizedKeyword,\n\n    location_code: toNumber(row.location_code),\n    search_volume: toNumber(row.search_volume),\n    cpc: toNumber(row.cpc),\n    competition: toNumber(row.competition),\n    low_top_of_page_bid: toNumber(row.low_top_of_page_bid),\n    high_top_of_page_bid: toNumber(row.high_top_of_page_bid),\n    trend_monthly: toNumber(row.trend_monthly),\n    trend_quarterly: toNumber(row.trend_quarterly),\n    trend_yearly: toNumber(row.trend_yearly),\n    keyword_difficulty: toNumber(row.keyword_difficulty),\n    words_count: toNumber(row.words_count),\n    serp_results_count: toNumber(row.serp_results_count),\n    avg_backlinks: toNumber(row.avg_backlinks),\n    avg_referring_domains: toNumber(row.avg_referring_domains),\n    avg_referring_main_domains: toNumber(row.avg_referring_main_domains),\n\n    is_another_language: toBoolean(row.is_another_language)\n  });\n}\n\nreturn cleaned.map(row => ({ json: row }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        0
+      ],
+      "id": "06916064-e3fe-442f-ae60-e4813a0542bb",
+      "name": "Code_Clean_Dedupe_Keywords"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        0
+      ],
+      "id": "deeb796c-54b6-4538-9ef2-b4724bd365c6",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set_Test_Keyword_Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set_Test_Keyword_Rows": {
+      "main": [
+        [
+          {
+            "node": "Code_Clean_Dedupe_Keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Code_Clean_Dedupe_Keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "tags": [],
+  "description": null,
+  "active": false
+}

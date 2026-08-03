@@ -1,0 +1,285 @@
+{
+  "id": "dasPRaBmbEPrYTY3",
+  "name": "MOD_SEO_Generate_Seed_Keywords",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        0
+      ],
+      "id": "f01d1e91-f1c0-43c7-b897-94b8d598a6c8",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "abc04bc9-80e4-4477-ba88-0e1f32d1cd3b",
+              "leftValue": "={{ $json.input_type }}",
+              "rightValue": "niche",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f7d7e428-f4df-4468-bba2-0d644f555e3d",
+      "name": "IF_Input_Type"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        672,
+        192
+      ],
+      "id": "acb5f38a-1593-438c-bdf0-bf4ed2a06867",
+      "name": "OpenRouter Chat Model"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are generating seed keywords for SEO keyword research.  The goal is NOT to create final blog titles or strategy. The goal is only to produce broad seed keywords that can be passed into an SEO keyword data API.  Input niche: {{ $json.niche_or_seed_keyword }}  Target audience/location: {{ $json.target_location }}  Language: {{ $json.language }}  Generate exactly {{ $json.max_seed_keywords }} seed keywords.  Rules: - Return only valid JSON. - Do not include markdown. - Do not include commentary. - Keep each seed keyword short. - Use 2 to 5 words per seed keyword when possible. - Avoid full article titles. - Avoid overly long question keywords. - Avoid duplicates. - Focus on Google SEO keyword discovery.  Return this JSON shape: {   \"seed_keywords\": [     \"seed keyword 1\",     \"seed keyword 2\"   ] }",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        672,
+        -48
+      ],
+      "id": "2fdf3fea-6be7-48dc-b78e-a83b32df708a",
+      "name": "OpenAI_Generate_Seed_Keywords"
+    },
+    {
+      "parameters": {
+        "jsCode": "const originalInput = {\n  run_id: $json.run_id,\n  niche_or_seed_keyword: $json.niche_or_seed_keyword,\n  input_type: $json.input_type,\n  target_location: $json.target_location,\n  language: $json.language,\n  location_code: $json.location_code,\n  language_code: $json.language_code,\n  max_seed_keywords: Number($json.max_seed_keywords || 10),\n  max_keyword_results: Number($json.max_keyword_results || 100)\n};\n\nconst raw =\n  $json.openai_text ||\n  $json.text ||\n  $json.output ||\n  $json.message?.content ||\n  $json.choices?.[0]?.message?.content ||\n  JSON.stringify($json);\n\nlet parsed;\n\ntry {\n  parsed = typeof raw === \"string\" ? JSON.parse(raw) : raw;\n} catch (error) {\n  throw new Error(`Failed to parse OpenAI seed keyword JSON. Raw output: ${raw}`);\n}\n\nlet seeds = parsed.seed_keywords || [];\n\nif (!Array.isArray(seeds)) {\n  throw new Error(\"OpenAI output did not include seed_keywords array.\");\n}\n\nseeds = seeds\n  .map(seed => String(seed || \"\").trim().toLowerCase())\n  .filter(Boolean);\n\nconst seen = new Set();\nconst uniqueSeeds = [];\n\nfor (const seed of seeds) {\n  if (seen.has(seed)) continue;\n  seen.add(seed);\n  uniqueSeeds.push(seed);\n}\n\nconst finalSeeds = uniqueSeeds.slice(0, originalInput.max_seed_keywords);\n\nreturn [\n  {\n    json: {\n      ...originalInput,\n      seed_keywords: finalSeeds,\n      seed_keyword_count: finalSeeds.length,\n      seed_generation_method: \"openai\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1232,
+        -48
+      ],
+      "id": "58120c76-0263-4637-a7d8-1378d021ed65",
+      "name": "Code_Parse_Seed_Keywords"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -48,
+        240
+      ],
+      "id": "c1d3b157-e72f-4608-b491-2454b2f3d816",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"run_id\": \"test_seo_run_002\",\n  \"niche_or_seed_keyword\": \"ai workflow tools\",\n  \"input_type\": \"seed_keyword\",\n  \"target_location\": \"United States\",\n  \"language\": \"English\",\n  \"location_code\": 2840,\n  \"language_code\": \"en\",\n  \"max_seed_keywords\": 10,\n  \"max_keyword_results\": 100\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -128,
+        0
+      ],
+      "id": "a48a20ba-49d1-4962-8a09-c94b1a310d1f",
+      "name": "Set_Test_Normalized_Input"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f3ce87c3-6033-46c0-a057-95714264f0f6",
+              "name": "openai_text",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "54946f29-2a80-484f-a706-e7cc55d0794b",
+              "name": "run_id",
+              "value": "={{ $('IF_Input_Type').item.json.run_id }}",
+              "type": "string"
+            },
+            {
+              "id": "c166bafc-730e-402d-b228-af548633f142",
+              "name": "niche_or_seed_keyword",
+              "value": "={{ $('IF_Input_Type').item.json.niche_or_seed_keyword }}",
+              "type": "string"
+            },
+            {
+              "id": "0c9bfa90-3e1b-4f55-8029-a86bb8637495",
+              "name": "input_type",
+              "value": "={{ $('IF_Input_Type').item.json.input_type }}",
+              "type": "string"
+            },
+            {
+              "id": "3bd1ab9f-acbc-41b5-966e-9048fada32a5",
+              "name": "target_location",
+              "value": "={{ $('IF_Input_Type').item.json.target_location }}",
+              "type": "string"
+            },
+            {
+              "id": "81c9e00a-a671-457c-9204-916b76dca40a",
+              "name": "language",
+              "value": "={{ $('IF_Input_Type').item.json.language }}",
+              "type": "string"
+            },
+            {
+              "id": "e0cebfed-4769-45a2-9ba2-94642a8161cd",
+              "name": "location_code",
+              "value": "={{ $('IF_Input_Type').item.json.location_code }}",
+              "type": "string"
+            },
+            {
+              "id": "5ee03ba1-20e4-4b88-8097-f31297641753",
+              "name": "language_code",
+              "value": "={{ $('IF_Input_Type').item.json.language_code }}",
+              "type": "string"
+            },
+            {
+              "id": "e8f020ea-5120-4d49-b645-326f5ee14bbf",
+              "name": "max_seed_keywords",
+              "value": "={{ $('IF_Input_Type').item.json.max_seed_keywords }}",
+              "type": "string"
+            },
+            {
+              "id": "bfed20ec-7fdd-4030-8c1e-55ce2be3d8b3",
+              "name": "max_keyword_results",
+              "value": "={{ $('IF_Input_Type').item.json.max_keyword_results }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1024,
+        -48
+      ],
+      "id": "a32a4f5c-39b9-4cdb-a0a7-cb0229693438",
+      "name": "Attach_Original_Input_Context"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set_Test_Normalized_Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "OpenAI_Generate_Seed_Keywords",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF_Input_Type": {
+      "main": [
+        [
+          {
+            "node": "OpenAI_Generate_Seed_Keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI_Generate_Seed_Keywords": {
+      "main": [
+        [
+          {
+            "node": "Attach_Original_Input_Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "IF_Input_Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set_Test_Normalized_Input": {
+      "main": [
+        [
+          {
+            "node": "IF_Input_Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach_Original_Input_Context": {
+      "main": [
+        [
+          {
+            "node": "Code_Parse_Seed_Keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "tags": [],
+  "description": null,
+  "active": false
+}
