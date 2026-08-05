@@ -1,6 +1,8 @@
 {
   "id": "gZZWniAp5Ib6jBRz",
   "name": "MOD_SEO_Get_DataForSEO_Keyword_Ideas",
+  "description": null,
+  "active": false,
   "nodes": [
     {
       "parameters": {},
@@ -89,7 +91,8 @@
         0
       ],
       "id": "061f5524-9cab-41c1-9171-e951886f8456",
-      "name": "DataForSEO_Get_Keyword_Ideas"
+      "name": "DataForSEO_Get_Keyword_Ideas",
+      "notes": "Select your own DataForSEO credential after import."
     },
     {
       "parameters": {
@@ -409,7 +412,5 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "tags": [],
-  "description": null,
-  "active": false
+  "tags": []
 }

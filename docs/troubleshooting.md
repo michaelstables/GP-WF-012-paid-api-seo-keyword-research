@@ -2,14 +2,15 @@
 
 ## The Main Workflow Stops At An Execute Workflow Node
 
-Import all four module workflows from the `workflows/` folder.
+Import all five module workflows from the `workflows/` folder.
 
-The main workflow depends on:
+The orchestrator workflow depends on:
 
 - `MOD_SEO_Normalize_Input`
 - `MOD_SEO_Generate_Seed_Keywords`
 - `MOD_SEO_Get_DataForSEO_Keyword_Ideas`
 - `MOD_SEO_Clean_Dedupe_Keywords`
+- `MOD_SEO_Save_To_Google_Sheets`
 
 ## DataForSEO Returns An Authentication Error
 
@@ -22,6 +23,14 @@ The public workflow export does not include credentials. That is intentional.
 Open the OpenRouter chat model node and select your own OpenRouter credential.
 
 Also confirm the model name is available through your OpenRouter account.
+
+## Google Sheets Returns An Authorization Error
+
+Open the Google Sheets node inside `MOD_SEO_Save_To_Google_Sheets` and select your own Google Sheets OAuth credential.
+
+If the credential was connected a long time ago, reconnect it. Expired or revoked Google OAuth tokens can make the workflow succeed through keyword research and then fail only at the final save step.
+
+Also confirm the node points to your own spreadsheet and sheet tab. The public export uses a placeholder sheet ID so it does not point to a private GetPrompting spreadsheet.
 
 ## The Workflow Returns Too Many Keywords
 

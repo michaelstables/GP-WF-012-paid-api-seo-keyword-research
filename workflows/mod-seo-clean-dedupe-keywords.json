@@ -1,6 +1,8 @@
 {
   "id": "IRrqh3Z4ZUW3nZrm",
   "name": "MOD_SEO_Clean_Dedupe_Keywords",
+  "description": null,
+  "active": false,
   "nodes": [
     {
       "parameters": {},
@@ -103,7 +105,5 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "tags": [],
-  "description": null,
-  "active": false
+  "tags": []
 }

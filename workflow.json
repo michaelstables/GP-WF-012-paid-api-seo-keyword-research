@@ -1,36 +1,34 @@
 {
-  "id": "w3qbkTylyXmmm7cp",
-  "name": "API_SEO_Keyword_Research",
+  "id": "iHVQVaN9YDuLsZID",
+  "name": "ORCH_SEO_Keyword_Data_Collector",
+  "description": null,
+  "active": false,
   "nodes": [
     {
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "seo-keyword-research",
-        "responseMode": "responseNode",
-        "options": {}
-      },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a001",
-      "name": "POST /seo-keyword-research",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2.1,
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
       "position": [
         0,
         0
       ],
-      "webhookId": "seo-keyword-research"
+      "id": "6c232973-7955-4175-8de7-6b405dd30321",
+      "name": "When clicking ‘Execute workflow’"
     },
     {
       "parameters": {
-        "jsCode": "const incoming = $json.body ?? $json;\n\nlet body = incoming;\nif (typeof body === \"string\") {\n  try {\n    body = JSON.parse(body);\n  } catch (error) {\n    throw new Error(\"Request body must be valid JSON.\");\n  }\n}\n\nif (\n  body &&\n  typeof body === \"object\" &&\n  !Array.isArray(body) &&\n  !body.niche_or_seed_keyword\n) {\n  const keys = Object.keys(body);\n  if (keys.length === 1 && keys[0].trim().startsWith(\"{\")) {\n    try {\n      body = JSON.parse(keys[0]);\n    } catch (error) {\n      throw new Error(\"Request body must be valid JSON.\");\n    }\n  }\n}\n\nif (!body || typeof body !== \"object\" || Array.isArray(body)) {\n  throw new Error(\"Request body must be a JSON object.\");\n}\n\nconst input = {\n  niche_or_seed_keyword: String(body.niche_or_seed_keyword || body.keyword || body.seed || \"\").trim(),\n  input_type: String(body.input_type || \"niche\").trim().toLowerCase(),\n  target_location: String(body.target_location || \"United States\").trim(),\n  language: String(body.language || \"English\").trim(),\n  max_seed_keywords: Number(body.max_seed_keywords || 8),\n  max_keyword_results: Number(body.max_keyword_results || 50),\n  content_goal: String(body.content_goal || \"\").trim(),\n  audience: String(body.audience || \"\").trim(),\n  save_to_sheets: body.save_to_sheets === true || body.save_to_sheets === \"true\"\n};\n\nif (!input.niche_or_seed_keyword) {\n  throw new Error(\"Missing required field: niche_or_seed_keyword.\");\n}\n\ninput.input_type = input.input_type === \"seed_keyword\" ? \"seed_keyword\" : \"niche\";\ninput.max_seed_keywords = Math.max(1, Math.min(25, input.max_seed_keywords || 8));\ninput.max_keyword_results = Math.max(10, Math.min(500, input.max_keyword_results || 50));\n\nreturn [{ json: input }];"
+        "mode": "raw",
+        "jsonOutput": "{\n  \"niche_or_seed_keyword\": \"create ai workflow\",\n  \"input_type\": \"niche\",\n  \"target_location\": \"United States\",\n  \"language\": \"English\",\n  \"max_seed_keywords\": 8,\n  \"max_keyword_results\": 100,\n  \"content_goal\": \"blog post\",\n  \"blog_angle\": \"beginner-friendly tutorial\",\n  \"audience\": \"AI beginners and small business owners\"\n}",
+        "options": {}
       },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a002",
-      "name": "Code_Parse_Dashboard_Request",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
       "position": [
-        240,
+        176,
         0
-      ]
+      ],
+      "id": "51462bf9-c747-4558-8119-ed7465daa161",
+      "name": "Set_User_Input"
     },
     {
       "parameters": {
@@ -38,7 +36,6 @@
           "__rl": true,
           "value": "bf2mlXmZOAsI7a0W",
           "mode": "list",
-          "cachedResultUrl": "/workflow/bf2mlXmZOAsI7a0W",
           "cachedResultName": "MOD_SEO_Normalize_Input"
         },
         "workflowInputs": {
@@ -51,61 +48,14 @@
         },
         "options": {}
       },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a003",
-      "name": "EXEC_MOD_Normalize_Input",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.3,
       "position": [
-        480,
+        352,
         0
-      ]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 3
-          },
-          "conditions": [
-            {
-              "id": "seed-branch",
-              "leftValue": "={{ $json.input_type }}",
-              "rightValue": "seed_keyword",
-              "operator": {
-                "type": "string",
-                "operation": "equals",
-                "name": "filter.operator.equals"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a004",
-      "name": "IF_Input_Is_Seed_Keyword",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        720,
-        0
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const input = $json;\nreturn [{\n  json: {\n    ...input,\n    seed_keywords: [String(input.niche_or_seed_keyword || \"\").trim().toLowerCase()].filter(Boolean),\n    seed_keyword_count: 1,\n    seed_generation_method: \"user_seed\"\n  }\n}];"
-      },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a005",
-      "name": "Code_Use_User_Seed",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        960,
-        -120
-      ]
+      ],
+      "id": "e806443b-94e2-4ff9-bd00-e7516e2728cb",
+      "name": "EXEC_MOD_Normalize_Input"
     },
     {
       "parameters": {
@@ -113,7 +63,6 @@
           "__rl": true,
           "value": "dasPRaBmbEPrYTY3",
           "mode": "list",
-          "cachedResultUrl": "/workflow/dasPRaBmbEPrYTY3",
           "cachedResultName": "MOD_SEO_Generate_Seed_Keywords"
         },
         "workflowInputs": {
@@ -126,27 +75,14 @@
         },
         "options": {}
       },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a006",
-      "name": "EXEC_MOD_Generate_Seed_Keywords",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.3,
       "position": [
-        960,
-        120
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const input = $json;\n\nconst seeds = Array.isArray(input.seed_keywords)\n  ? input.seed_keywords\n  : [input.niche_or_seed_keyword];\n\nconst cleanSeeds = seeds\n  .map(seed => String(seed || \"\").trim().toLowerCase())\n  .filter(Boolean);\n\nconst uniqueSeeds = [...new Set(cleanSeeds)];\nconst maxSeeds = Number(input.max_seed_keywords || uniqueSeeds.length || 1);\nconst selectedSeeds = uniqueSeeds.slice(0, maxSeeds);\n\nreturn selectedSeeds.map(seed => ({\n  json: {\n    ...input,\n    source_seed: seed,\n    seed_keywords: [seed],\n    limit: Number(input.max_keyword_results || 100)\n  }\n}));"
-      },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a007",
-      "name": "Code_Split_Seeds_For_DataForSEO",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1200,
+        576,
         0
-      ]
+      ],
+      "id": "37e488d8-a204-4a95-aaea-db080a96cbf5",
+      "name": "EXEC_MOD_Generate_Seed_Keywords"
     },
     {
       "parameters": {
@@ -154,7 +90,6 @@
           "__rl": true,
           "value": "gZZWniAp5Ib6jBRz",
           "mode": "list",
-          "cachedResultUrl": "/workflow/gZZWniAp5Ib6jBRz",
           "cachedResultName": "MOD_SEO_Get_DataForSEO_Keyword_Ideas"
         },
         "workflowInputs": {
@@ -167,44 +102,14 @@
         },
         "options": {}
       },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a008",
-      "name": "EXEC_MOD_Get_DataForSEO_Keyword_Ideas",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.3,
       "position": [
-        1440,
+        1024,
         0
-      ]
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "run-id",
-              "name": "run_id",
-              "value": "={{ $('Code_Split_Seeds_For_DataForSEO').item.json.run_id }}",
-              "type": "string"
-            },
-            {
-              "id": "source-seed",
-              "name": "source_seed",
-              "value": "={{ $('Code_Split_Seeds_For_DataForSEO').item.json.source_seed }}",
-              "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": true,
-        "options": {}
-      },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a009",
-      "name": "Attach_Run_Context_To_Keyword_Rows",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        1680,
-        0
-      ]
+      ],
+      "id": "8380da58-fc0c-46a3-a09f-e722e8ca7c8a",
+      "name": "EXEC_MOD_Get_DataForSEO_Keyword_Ideas"
     },
     {
       "parameters": {
@@ -212,7 +117,6 @@
           "__rl": true,
           "value": "IRrqh3Z4ZUW3nZrm",
           "mode": "list",
-          "cachedResultUrl": "/workflow/IRrqh3Z4ZUW3nZrm",
           "cachedResultName": "MOD_SEO_Clean_Dedupe_Keywords"
         },
         "workflowInputs": {
@@ -225,74 +129,112 @@
         },
         "options": {}
       },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a010",
-      "name": "EXEC_MOD_Clean_Dedupe_Keywords",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.3,
       "position": [
-        1920,
+        1488,
         0
-      ]
+      ],
+      "id": "ebd0dbc9-bb38-4f77-b3a1-1b153867456b",
+      "name": "EXEC_MOD_Clean_Dedupe_Keywords"
     },
     {
       "parameters": {
-        "jsCode": "const rows = $input.all().map(item => item.json);\nconst first = rows[0] || {};\n\nfunction num(value) {\n  if (value === null || value === undefined || value === \"\") return null;\n  const parsed = Number(value);\n  return Number.isFinite(parsed) ? parsed : null;\n}\n\nconst cleanRows = rows.map(row => ({\n  run_id: row.run_id || first.run_id || null,\n  source_seed: row.source_seed || null,\n  keyword: row.keyword || row.normalized_keyword || \"\",\n  normalized_keyword: row.normalized_keyword || String(row.keyword || \"\").toLowerCase(),\n  main_intent: row.main_intent || \"\",\n  search_volume: num(row.search_volume),\n  keyword_difficulty: num(row.keyword_difficulty),\n  cpc: num(row.cpc),\n  competition: num(row.competition),\n  competition_level: row.competition_level || \"\",\n  low_top_of_page_bid: num(row.low_top_of_page_bid),\n  high_top_of_page_bid: num(row.high_top_of_page_bid),\n  trend_monthly: num(row.trend_monthly),\n  trend_quarterly: num(row.trend_quarterly),\n  trend_yearly: num(row.trend_yearly),\n  words_count: num(row.words_count),\n  serp_results_count: num(row.serp_results_count),\n  serp_item_types: row.serp_item_types || \"\",\n  avg_backlinks: num(row.avg_backlinks),\n  avg_referring_domains: num(row.avg_referring_domains),\n  data_source: row.data_source || \"DataForSEO Keyword Ideas\"\n})).filter(row => row.keyword);\n\nreturn [{\n  json: {\n    success: true,\n    status: \"complete\",\n    run_id: first.run_id || null,\n    keyword_count: cleanRows.length,\n    rows: cleanRows,\n    summary: {\n      sample_keywords: cleanRows.slice(0, 10).map(row => row.keyword),\n      total_search_volume: cleanRows.reduce((sum, row) => sum + (row.search_volume || 0), 0)\n    }\n  }\n}];"
+        "jsCode": "const rows = $input.all().map(item => item.json);\n\nconst first = rows[0] || {};\n\nconst keywords = rows\n  .map(row => row.keyword)\n  .filter(Boolean);\n\nreturn [\n  {\n    json: {\n      success: true,\n      run_id: first.run_id || null,\n      source_seed: first.source_seed || null,\n      keyword_count_saved: keywords.length,\n      sample_keywords: keywords.slice(0, 10),\n      message: `SEO keyword research run completed. ${keywords.length} keyword rows saved to Google Sheets.`\n    }\n  }\n];"
       },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a011",
-      "name": "Code_Build_Dashboard_Response",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2160,
+        1984,
         0
-      ]
+      ],
+      "id": "f15d5062-93ee-418a-bfd4-a80763b8e0ff",
+      "name": "Code_Build_Run_Summary"
     },
     {
       "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ $json }}",
-        "options": {
-          "responseHeaders": {
-            "entries": [
-              {
-                "name": "Access-Control-Allow-Origin",
-                "value": "*"
-              },
-              {
-                "name": "Access-Control-Allow-Headers",
-                "value": "content-type"
-              },
-              {
-                "name": "Access-Control-Allow-Methods",
-                "value": "POST, OPTIONS"
-              }
-            ]
-          }
-        }
+        "assignments": {
+          "assignments": [
+            {
+              "id": "afc01961-c9a8-47bc-88c4-d761f9798525",
+              "name": "run_id",
+              "value": "={{ $('Code_Split_Seeds_For_DataForSEO').item.json.run_id }}",
+              "type": "string"
+            },
+            {
+              "id": "cfdebf4e-3622-48d2-aaeb-3b73c02917d2",
+              "name": "source_seed",
+              "value": "={{ $('Code_Split_Seeds_For_DataForSEO').item.json.run_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
       },
-      "id": "b0a8a851-9a1d-4cd2-bbe0-97b0f0f7a012",
-      "name": "RESP_Dashboard_JSON",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
       "position": [
-        2400,
+        1232,
         0
-      ]
+      ],
+      "id": "f26b5300-d9d0-43f2-a5ea-118922358a33",
+      "name": "Attach_Run_Context_To_Keyword_Rows"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $json;\n\nconst seeds = Array.isArray(input.seed_keywords)\n  ? input.seed_keywords\n  : [input.niche_or_seed_keyword];\n\nconst cleanSeeds = seeds\n  .map(seed => String(seed || \"\").trim().toLowerCase())\n  .filter(Boolean);\n\nconst uniqueSeeds = [...new Set(cleanSeeds)];\n\nconst maxSeeds = Number(input.max_seed_keywords || uniqueSeeds.length || 1);\nconst selectedSeeds = uniqueSeeds.slice(0, maxSeeds);\n\nreturn selectedSeeds.map(seed => ({\n  json: {\n    ...input,\n    source_seed: seed,\n    seed_keywords: [seed],\n    limit: Number(input.max_keyword_results || 100)\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        0
+      ],
+      "id": "a47ca54b-f018-4e3d-9140-e1f066679f8c",
+      "name": "Code_Split_Seeds_For_DataForSEO"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "UkOImPcFa4A6Xitk",
+          "mode": "list",
+          "cachedResultName": "MOD_SEO_Save_To_Google_Sheets"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1712,
+        0
+      ],
+      "id": "a562dd6d-d5a7-4816-a7ee-e52db0715a52",
+      "name": "EXEC_MOD_Save_To_Google_Sheets"
     }
   ],
   "connections": {
-    "POST /seo-keyword-research": {
+    "When clicking ‘Execute workflow’": {
       "main": [
         [
           {
-            "node": "Code_Parse_Dashboard_Request",
+            "node": "Set_User_Input",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Code_Parse_Dashboard_Request": {
+    "Set_User_Input": {
       "main": [
         [
           {
@@ -307,36 +249,7 @@
       "main": [
         [
           {
-            "node": "IF_Input_Is_Seed_Keyword",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "IF_Input_Is_Seed_Keyword": {
-      "main": [
-        [
-          {
-            "node": "Code_Use_User_Seed",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
             "node": "EXEC_MOD_Generate_Seed_Keywords",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Code_Use_User_Seed": {
-      "main": [
-        [
-          {
-            "node": "Code_Split_Seeds_For_DataForSEO",
             "type": "main",
             "index": 0
           }
@@ -354,22 +267,22 @@
         ]
       ]
     },
-    "Code_Split_Seeds_For_DataForSEO": {
+    "EXEC_MOD_Get_DataForSEO_Keyword_Ideas": {
       "main": [
         [
           {
-            "node": "EXEC_MOD_Get_DataForSEO_Keyword_Ideas",
+            "node": "Attach_Run_Context_To_Keyword_Rows",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "EXEC_MOD_Get_DataForSEO_Keyword_Ideas": {
+    "EXEC_MOD_Clean_Dedupe_Keywords": {
       "main": [
         [
           {
-            "node": "Attach_Run_Context_To_Keyword_Rows",
+            "node": "EXEC_MOD_Save_To_Google_Sheets",
             "type": "main",
             "index": 0
           }
@@ -387,22 +300,22 @@
         ]
       ]
     },
-    "EXEC_MOD_Clean_Dedupe_Keywords": {
+    "Code_Split_Seeds_For_DataForSEO": {
       "main": [
         [
           {
-            "node": "Code_Build_Dashboard_Response",
+            "node": "EXEC_MOD_Get_DataForSEO_Keyword_Ideas",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Code_Build_Dashboard_Response": {
+    "EXEC_MOD_Save_To_Google_Sheets": {
       "main": [
         [
           {
-            "node": "RESP_Dashboard_JSON",
+            "node": "Code_Build_Run_Summary",
             "type": "main",
             "index": 0
           }
@@ -415,7 +328,5 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "tags": [],
-  "description": null,
-  "active": false
+  "tags": []
 }

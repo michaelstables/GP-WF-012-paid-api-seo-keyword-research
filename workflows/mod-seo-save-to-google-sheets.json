@@ -1,0 +1,415 @@
+{
+  "id": "UkOImPcFa4A6Xitk",
+  "name": "MOD_SEO_Save_To_Google_Sheets",
+  "description": null,
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        -192
+      ],
+      "id": "d89c4447-5167-45e4-b832-94a28e0396f9",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"run_id\": \"test_seo_run_001\",\n  \"source_seed\": \"ai workflows\",\n  \"keyword\": \"ai workflows\",\n  \"normalized_keyword\": \"ai workflows\",\n  \"location_code\": 2840,\n  \"language_code\": \"en\",\n  \"search_volume\": 2900,\n  \"cpc\": 25.35,\n  \"competition\": 0.5,\n  \"competition_level\": \"MEDIUM\",\n  \"low_top_of_page_bid\": 8.63,\n  \"high_top_of_page_bid\": 25,\n  \"trend_monthly\": 24,\n  \"trend_quarterly\": 24,\n  \"trend_yearly\": 50,\n  \"keyword_difficulty\": 29,\n  \"detected_language\": \"en\",\n  \"is_another_language\": false,\n  \"words_count\": 2,\n  \"main_intent\": \"informational\",\n  \"foreign_intent\": \"commercial\",\n  \"serp_results_count\": 122,\n  \"serp_item_types\": \"ai_overview, organic, video, people_also_ask\",\n  \"avg_backlinks\": 232.7,\n  \"avg_referring_domains\": 143.4,\n  \"avg_referring_main_domains\": 103.5,\n  \"serp_last_updated\": \"2026-05-17 11:19:45 +00:00\",\n  \"keyword_data_last_updated\": \"2026-04-15 06:15:54 +00:00\",\n  \"data_source\": \"DataForSEO Keyword Ideas\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        -192
+      ],
+      "id": "6ac5af40-69a5-444f-8a34-5cc9d96d3922",
+      "name": "Set_Test_Clean_Keyword_Row"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "run_id": "={{ $json.run_id }}",
+            "source_seed": "={{ $json.source_seed }}",
+            "keyword": "={{ $json.keyword }}",
+            "normalized_keyword": "={{ $json.normalized_keyword }}",
+            "location_code": "={{ $json.location_code }}",
+            "language_code": "={{ $json.language_code }}",
+            "search_volume": "={{ $json.search_volume }}",
+            "cpc": "={{ $json.cpc }}",
+            "competition": "={{ $json.competition }}",
+            "competition_level": "={{ $json.competition_level }}",
+            "low_top_of_page_bid": "={{ $json.low_top_of_page_bid }}",
+            "high_top_of_page_bid": "={{ $json.high_top_of_page_bid }}",
+            "trend_monthly": "={{ $json.trend_monthly }}",
+            "trend_quarterly": "={{ $json.trend_quarterly }}",
+            "trend_yearly": "={{ $json.trend_yearly }}",
+            "keyword_difficulty": "={{ $json.keyword_difficulty }}",
+            "detected_language": "={{ $json.detected_language }}",
+            "is_another_language": "={{ $json.is_another_language }}",
+            "words_count": "={{ $json.words_count }}",
+            "main_intent": "={{ $json.main_intent }}",
+            "foreign_intent": "={{ $json.foreign_intent }}",
+            "serp_results_count": "={{ $json.serp_results_count }}",
+            "serp_item_types": "={{ $json.serp_item_types }}",
+            "avg_backlinks": "={{ $json.avg_backlinks }}",
+            "avg_referring_domains": "={{ $json.avg_referring_domains }}",
+            "avg_referring_main_domains": "={{ $json.avg_referring_main_domains }}",
+            "serp_last_updated": "={{ $json.serp_last_updated }}",
+            "keyword_data_last_updated": "={{ $json.keyword_data_last_updated }}",
+            "data_source": "={{ $json.data_source }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source_seed",
+              "displayName": "source_seed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "keyword",
+              "displayName": "keyword",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "normalized_keyword",
+              "displayName": "normalized_keyword",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "location_code",
+              "displayName": "location_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language_code",
+              "displayName": "language_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "search_volume",
+              "displayName": "search_volume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cpc",
+              "displayName": "cpc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "competition",
+              "displayName": "competition",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "competition_level",
+              "displayName": "competition_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "low_top_of_page_bid",
+              "displayName": "low_top_of_page_bid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "high_top_of_page_bid",
+              "displayName": "high_top_of_page_bid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "trend_monthly",
+              "displayName": "trend_monthly",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "trend_quarterly",
+              "displayName": "trend_quarterly",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "trend_yearly",
+              "displayName": "trend_yearly",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "keyword_difficulty",
+              "displayName": "keyword_difficulty",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detected_language",
+              "displayName": "detected_language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_another_language",
+              "displayName": "is_another_language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "words_count",
+              "displayName": "words_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "main_intent",
+              "displayName": "main_intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "foreign_intent",
+              "displayName": "foreign_intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "serp_results_count",
+              "displayName": "serp_results_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "serp_item_types",
+              "displayName": "serp_item_types",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "avg_backlinks",
+              "displayName": "avg_backlinks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "avg_referring_domains",
+              "displayName": "avg_referring_domains",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "avg_referring_main_domains",
+              "displayName": "avg_referring_main_domains",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "serp_last_updated",
+              "displayName": "serp_last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "keyword_data_last_updated",
+              "displayName": "keyword_data_last_updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data_source",
+              "displayName": "data_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "710377bb-2313-4199-8acc-2ddc5701e3bc",
+      "name": "Google_Sheets_Append_Clean_Keyword_Data"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -128,
+        0
+      ],
+      "id": "decffcf2-efa1-40ad-b536-48ddb3fbad33",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set_Test_Clean_Keyword_Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set_Test_Clean_Keyword_Row": {
+      "main": [
+        [
+          {
+            "node": "Google_Sheets_Append_Clean_Keyword_Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Google_Sheets_Append_Clean_Keyword_Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "tags": []
+}

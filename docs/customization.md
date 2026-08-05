@@ -8,7 +8,22 @@ This workflow is designed to be edited.
 - `MOD_SEO_Generate_Seed_Keywords`: adjust the prompt that turns a rough topic into seed keywords.
 - `MOD_SEO_Get_DataForSEO_Keyword_Ideas`: change DataForSEO settings such as location, language, and result limits.
 - `MOD_SEO_Clean_Dedupe_Keywords`: adjust deduplication rules and field mapping.
-- `API_SEO_Keyword_Research`: change the final scoring logic and response shape.
+- `MOD_SEO_Save_To_Google_Sheets`: change the final destination, spreadsheet, sheet tab, and saved fields.
+- `ORCH_SEO_Keyword_Data_Collector`: change the run order, test input, and final summary.
+
+## Orchestration Pattern
+
+The main workflow is the orchestrator. It does not try to do every job itself.
+
+Instead, it calls smaller module workflows:
+
+- normalize the input
+- generate seed keywords
+- pull DataForSEO keyword ideas
+- clean and deduplicate rows
+- save the final table
+
+That makes the workflow easier to repair. If the keyword data looks wrong, start with the DataForSEO module. If the saved rows are going to the wrong place, start with the Google Sheets module. You do not have to untangle the whole system at once.
 
 ## Scoring Ideas
 
@@ -26,9 +41,8 @@ For a newer site, lower-difficulty and clearer intent usually matter more than r
 
 ## Output Destinations
 
-The starter kit returns JSON to the webhook caller. You can add final steps that save the report to:
+The starter kit saves rows to Google Sheets by default. You can replace the save module with:
 
-- Google Sheets
 - Airtable
 - Notion
 - Obsidian through a local file workflow

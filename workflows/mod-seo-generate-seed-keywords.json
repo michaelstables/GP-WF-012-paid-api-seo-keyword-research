@@ -1,6 +1,8 @@
 {
   "id": "dasPRaBmbEPrYTY3",
   "name": "MOD_SEO_Generate_Seed_Keywords",
+  "description": null,
+  "active": false,
   "nodes": [
     {
       "parameters": {},
@@ -58,7 +60,8 @@
         192
       ],
       "id": "acb5f38a-1593-438c-bdf0-bf4ed2a06867",
-      "name": "OpenRouter Chat Model"
+      "name": "OpenRouter Chat Model",
+      "notes": "Select your own OpenRouter credential after import."
     },
     {
       "parameters": {
@@ -279,7 +282,5 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "tags": [],
-  "description": null,
-  "active": false
+  "tags": []
 }

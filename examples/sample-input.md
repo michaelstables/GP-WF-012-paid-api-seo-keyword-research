@@ -1,6 +1,6 @@
 # Sample Input
 
-Use this as the JSON body for a webhook test request.
+Use this shape when editing the `Set_User_Input` node in the orchestrator workflow.
 
 ```json
 {
@@ -18,4 +18,5 @@ Use this as the JSON body for a webhook test request.
 
 - `location_code: 2840` is the United States in many DataForSEO endpoints.
 - `language_code: en` requests English keyword data.
-- Start with `keyword_research` before testing any more expensive validation mode.
+- Start with one narrow topic before testing broader seed ideas.
+- The orchestrator passes this input into the module workflows in order.

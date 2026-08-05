@@ -1,6 +1,8 @@
 {
   "id": "bf2mlXmZOAsI7a0W",
   "name": "MOD_SEO_Normalize_Input",
+  "description": null,
+  "active": false,
   "nodes": [
     {
       "parameters": {},
@@ -95,7 +97,5 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "tags": [],
-  "description": null,
-  "active": false
+  "tags": []
 }
