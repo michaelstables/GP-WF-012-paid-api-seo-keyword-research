@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 - 2026-12-08
+
+- Fixed `source_seed` in the orchestrator: it now holds the seed keyword for each row instead of the run ID.
+- Fixed the DataForSEO module's manual test input so it provides `target_location` and `language`.
+
 ## 1.1.0 - 2026-08-05
 
 - Rebuilt the package around the full running modular path from the SEO Keyword Research System folder.

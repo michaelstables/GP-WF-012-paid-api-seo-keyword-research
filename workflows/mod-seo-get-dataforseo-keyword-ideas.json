@@ -39,14 +39,14 @@
             },
             {
               "id": "1e5f4e41-8706-426a-ad0a-7ace5f02f1fe",
-              "name": "location _code",
-              "value": "united states",
+              "name": "target_location",
+              "value": "United States",
               "type": "string"
             },
             {
               "id": "eaeb0d42-1434-4d45-bb36-93d64542d087",
-              "name": "language_code",
-              "value": "english",
+              "name": "language",
+              "value": "English",
               "type": "string"
             },
             {

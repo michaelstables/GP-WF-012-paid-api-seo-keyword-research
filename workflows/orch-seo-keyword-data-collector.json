@@ -164,7 +164,7 @@
             {
               "id": "cfdebf4e-3622-48d2-aaeb-3b73c02917d2",
               "name": "source_seed",
-              "value": "={{ $('Code_Split_Seeds_For_DataForSEO').item.json.run_id }}",
+              "value": "={{ $('Code_Split_Seeds_For_DataForSEO').item.json.source_seed }}",
               "type": "string"
             }
           ]
